@@ -1,0 +1,96 @@
+/* Estilo para centralizar tudo na página */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #f0f0f0;
+  font-family: sans-serif;
+  /* Adicionei estas linhas para garantir que o conteúdo centralize na tela */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 50px;
+}
+
+/* Ajuste do Header */
+header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* No CSS anterior, o display:flex no h1 e button não centraliza o elemento na página, 
+   apenas o conteúdo dentro deles. O ideal é: */
+header h1 {
+  margin: 0 auto 20px auto;
+}
+
+header button {
+  display: inline-block; /* Permite que o botão respeite o text-align do header */
+  margin: 0 auto;
+  min-width: 200px;
+}
+
+/* Container do Painel Administrativo */
+.painel-container {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  margin: 20px auto; /* Garante centralização horizontal */
+}
+
+/* Estilo para os Cards de Produto (Catálogo) */
+.card-produto {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  width: 90%; /* Aumentei um pouco para mobile */
+  max-width: 400px; /* Limite de largura */
+  margin: 10px auto; /* O 'auto' centraliza o card horizontalmente */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Botão Geral - Ajuste de largura */
+button {
+  width: 100%; /* Ocupa a largura do container pai (painel ou card) */
+  padding: 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+/* Estilo para o formulário */
+.form-grupo {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #555;
+}
+
+.form-grupo input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box; /* Evita que o padding "estoure" a largura */
+}
