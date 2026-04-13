@@ -31,9 +31,51 @@ async function carregarCatalogo() {
         <h3>${item.nome}</h3>
         <p class="categoria-tag">${item.Categoria}</p>
         <p class="preco-destaque">${precoFormatado}</p>
+        <button onclick="adicionarAoCarrinho('${item.nome}', ${item.preco})">
+        Adicionar ao Carrinho
+    </button>
     `;
     vitrine.appendChild(div);
   });
 }
 
-carregarCatalogo();
+carregarCatalogo(); // 1. ADICIONAR ITEM
+function adicionarAoCarrinho(nome, preco) {
+  const item = { nome, preco };
+  carrinho.push(item); // Adiciona na lista
+  atualizarCarrinho(); // Atualiza a tela
+}
+
+// 2. ATUALIZAR A TELA E O LOCALSTORAGE
+function atualizarCarrinho() {
+  const listaHtml = document.getElementById("lista-carrinho");
+  const totalHtml = document.getElementById("valor-total");
+
+  listaHtml.innerHTML = ""; // Limpa a lista visual
+  let somaTotal = 0;
+
+  carrinho.forEach((item, index) => {
+    somaTotal += item.preco;
+    listaHtml.innerHTML += `<li>${item.nome} - R$ ${item.preco.toFixed(
+      2
+    )}</li>`;
+  });
+
+  // Atualiza o valor total na tela
+  totalHtml.innerText = somaTotal.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+
+  // SALVA A LISTA NO NAVEGADOR (LocalStorage)
+  localStorage.setItem("meu_carrinho", JSON.stringify(carrinho));
+}
+
+// 3. LIMPAR TUDO
+function esvaziarCarrinho() {
+  carrinho = [];
+  atualizarCarrinho();
+}
+
+// Inicializa o carrinho ao carregar a página
+atualizarCarrinho();
